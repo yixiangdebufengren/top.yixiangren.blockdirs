@@ -30,13 +30,15 @@ jobs:
 
       - name: Install platform and build-tools
         run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" "ndk;27.2.12479018" "cmake;4.0.2"
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.6'
 
+      - name: Test volume policy
+        run: sh tests/run.sh
       - name: Build release APK
         run: gradle assembleRelease --no-daemon
 
@@ -72,7 +74,7 @@ jobs:
           name: BlockDirs v${{ steps.version.outputs.vc }} (${{ steps.version.outputs.vn }})
           files: app/build/outputs/apk/release/*.apk
           body: |
-            阻止外置存储（OTG U 盘 / SD 卡）自动创建 Android、Music、Pictures、DCIM、Movies 等标准目录的 LSPosed 模块。
+            仅跳过匹配外置卷的 MediaProvider 默认目录初始化。
 
             ## 本次更新
             ${{ steps.version.outputs.msg }}
@@ -124,7 +126,7 @@ jobs:
           TAG="${{ steps.version.outputs.tag }}"
           VER="BlockDirs v${{ steps.version.outputs.name }}"
           MSG="${{ steps.version.outputs.msg }}"
-          BODY="阻止外置存储（OTG U 盘 / SD 卡）自动创建 Android、Music、Pictures、DCIM、Movies 等标准目录的 LSPosed 模块。\n\n本次更新：\n${MSG}"
+          BODY="仅跳过匹配外置卷的 MediaProvider 默认目录初始化。\n\n本次更新：\n${MSG}"
           API="https://api.github.com/repos/$REPO"
 
           # 1. 删除同 tag 的旧 release（若存在），避免重复

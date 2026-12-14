@@ -11,10 +11,6 @@
 # MainActivityAlias（activity-alias 隐藏桌面图标依赖，组件名不能混淆）
 -keep class top.yixiangren.blockdirs.MainActivityAlias { *; }
 
-# 保持 JNI / native 方法（native 库通过 System.loadLibrary 加载，方法名不能混淆）
--keepclasseswithmembernames class * {
-    native <methods>;
-}
 
 # appcompat / material 已在其 AAR 自带 keep 规则，无需额外处理
 # 保留注解（部分反射依赖）

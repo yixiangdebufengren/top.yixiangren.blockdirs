@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "top.yixiangren.blockdirs"
-include ':app', ':native'
+include ':app'
