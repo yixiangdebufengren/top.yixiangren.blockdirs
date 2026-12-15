@@ -6,7 +6,7 @@
     <string name="app_subtitle">阻止外置存储自动创建标准媒体目录</string>
 
     <!-- 使用说明（已修正：无需勾选系统框架，无需重启） -->
-    <string name="usage_tip">仅勾选系统实际使用的 MediaProvider，重启后查看 LSPosed 日志。无需勾选系统框架或文件管理器。</string>
+    <string name="usage_tip">默认勾选 MediaProvider。可选勾选微信、QQ、WhatsApp 以限制可移动卷应用目录初始化。无需勾选系统框架或文件管理器。</string>
 
     <!-- 版本号占位，运行时会用 versionName 替换 {version} -->
     <string name="version_footer">BlockDirs v{version} — LSPosed 模块</string>

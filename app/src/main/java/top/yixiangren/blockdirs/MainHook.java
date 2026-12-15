@@ -18,6 +18,12 @@ public final class MainHook implements IXposedHookLoadPackage {
 
     @Override public void handleLoadPackage(LoadPackageParam pkg) {
         try {
+            // Explicit package allowlist plus LSPosed selection, never system_server.
+            if ("com.tencent.mm".equals(pkg.packageName) || "com.tencent.mobileqq".equals(pkg.packageName)
+                    || "com.whatsapp".equals(pkg.packageName)) {
+                if (pkg.isFirstApplication) AppDirectoryHook.install(pkg.packageName, pkg.classLoader);
+                return;
+            }
             if (SELF.equals(pkg.packageName)) {
                 XposedHelpers.findAndHookMethod(SELF + ".ModuleActive", pkg.classLoader,
                         "isActive", XC_MethodReplacement.returnConstant(true));
