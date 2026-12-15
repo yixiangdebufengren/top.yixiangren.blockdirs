@@ -1,6 +1,6 @@
 # BlockDirs：外置卷初始化测试分支
 
-只在 MediaProvider 初始化可识别的公共存储卷时跳过 `ensureDefaultFolders(MediaVolume, SQLiteDatabase)`。卷名必须是短或长 UUID，与 `/storage/<UUID>` 一致。对 `getThumbnailDirectories(MediaVolume)` 的返回列表仅排除父目录不存在的一级媒体目录下的 `.thumbnails`，避免 `mkdirs()` 顺带重建父目录。此列表也用于缩略图清理。
+只在 MediaProvider 初始化可识别的公共存储卷时跳过 `ensureDefaultFolders(MediaVolume, SQLiteDatabase)`。卷名必须是带连字符的短或长 UUID，或 16 位十六进制卷标识，与 `/storage/<UUID>` 一致。对 `getThumbnailDirectories(MediaVolume)` 的返回列表仅排除父目录不存在的一级媒体目录下的 `.thumbnails`，避免 `mkdirs()` 顺带重建父目录。此列表也用于缩略图清理。
 
 不拦截 libc、FUSE、文件读写或文件选择，不删除已有目录。未知卷和不兼容方法不启用对应规则。其他应用、系统服务或应用专属目录请求仍可能创建 Android。已比对 PJZ110 Android 16 的方法签名，尚待挂载实测。
 

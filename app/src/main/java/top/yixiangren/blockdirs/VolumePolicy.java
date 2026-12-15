@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 final class VolumePolicy {
     private static final Pattern UUID = Pattern.compile(
-            "(?i)(?:[0-9a-f]{4}-[0-9a-f]{4}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})");
+            "(?i)(?:[0-9a-f]{16}|[0-9a-f]{4}-[0-9a-f]{4}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})");
 
     private VolumePolicy() {}
 
