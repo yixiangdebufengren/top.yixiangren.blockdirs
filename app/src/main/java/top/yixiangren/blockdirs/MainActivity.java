@@ -3,6 +3,7 @@ package top.yixiangren.blockdirs;
 import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -37,10 +38,49 @@ public class MainActivity extends Activity {
 
         bindVersion();
         bindLinks();
+        bindFolderRules();
         bindHideIconSwitch();
         bindActivationStatus();
         bindUpdateCheck();
         checkUpdate();
+    }
+
+    private void bindFolderRules() {
+        TextView header = findViewById(R.id.folder_header);
+        LinearLayout list = findViewById(R.id.folder_list);
+        MaterialSwitch apps = findViewById(R.id.switch_apps);
+        SharedPreferences prefs;
+        try {
+            prefs = RuleStore.open(this);
+        } catch (SecurityException unavailable) {
+            header.setEnabled(false);
+            apps.setEnabled(false);
+            TextView hint = findViewById(R.id.folder_hint);
+            hint.setText(R.string.rules_unavailable);
+            return;
+        }
+
+        bindRuleSwitch(apps, prefs, FolderRules.APPS, false);
+        int minHeight = Math.round(48 * getResources().getDisplayMetrics().density);
+        for (String name : FolderRules.NAMES) {
+            MaterialSwitch row = new MaterialSwitch(this);
+            row.setText(name);
+            row.setMinHeight(minHeight);
+            bindRuleSwitch(row, prefs, name, true);
+            list.addView(row);
+        }
+        header.setOnClickListener(v -> {
+            boolean expand = list.getVisibility() != View.VISIBLE;
+            list.setVisibility(expand ? View.VISIBLE : View.GONE);
+            header.setText(expand ? R.string.folders_collapse : R.string.folders_expand);
+        });
+    }
+
+    private void bindRuleSwitch(MaterialSwitch row, SharedPreferences prefs,
+                                String key, boolean defaultValue) {
+        row.setChecked(prefs.getBoolean(key, defaultValue));
+        row.setOnCheckedChangeListener((button, checked) ->
+                prefs.edit().putBoolean(key, checked).apply());
     }
 
     /**

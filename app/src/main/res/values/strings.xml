@@ -5,8 +5,14 @@
     <!-- 大标题副文案 -->
     <string name="app_subtitle">阻止外置存储自动创建标准媒体目录</string>
 
-    <!-- 使用说明（已修正：无需勾选系统框架，无需重启） -->
-    <string name="usage_tip">默认勾选 MediaProvider。可选勾选微信、QQ、WhatsApp 以限制可移动卷应用目录初始化。无需勾选系统框架或文件管理器。</string>
+    <string name="usage_tip">请在 LSPosed 中勾选 MediaProvider 以拦截标准目录的自动创建。无需勾选系统框架或文件管理器。修改设置后，请重启作用域内的相关进程。</string>
+
+    <string name="folders_expand">标准目录拦截　·　展开</string>
+    <string name="folders_collapse">标准目录拦截　·　收起</string>
+    <string name="folders_hint">开启后阻止自动创建对应目录，不删除已有目录。</string>
+    <string name="apps_title">拦截 Android 下的应用目录</string>
+    <string name="apps_hint">仅对 LSPosed 作用域中勾选的普通应用生效。只阻止在可移动存储上自动新建应用专属目录，不限制手动写入。</string>
+    <string name="rules_unavailable">无法访问 LSPosed 共享设置。请确认模块已启用，再重新打开本页。</string>
 
     <!-- 版本号占位，运行时会用 versionName 替换 {version} -->
     <string name="version_footer">BlockDirs v{version} — LSPosed 模块</string>
